@@ -1,0 +1,175 @@
+body{
+  font-family:Arial, sans-serif;
+  margin:0;
+  background:#c0e8b0; /* Verde claro-mediano */
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#4CAF50;
+  color:white;
+  padding:15px;
+  position:relative;
+}
+.titulo-tienda{margin:0;}
+.boton-carrito{
+  position:absolute;
+  right:20px;
+  background:#2e7d32;
+  border:none;
+  padding:8px 12px;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+.llave-admin{
+  position:absolute;
+  left:20px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* BUSCADOR */
+.buscador-container{
+  text-align:center;
+  padding:15px;
+}
+#buscador{
+  padding:8px;
+  width:250px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+/* CATEGORÍAS */
+.categorias-container{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding-bottom:10px;
+}
+.categoria-btn{
+  padding:6px 14px;
+  border:none;
+  border-radius:20px;
+  background:#e0e0e0;
+  cursor:pointer;
+  transition:0.2s;
+}
+.categoria-btn:hover{background:#a5d6a7;}
+.categoria-btn.activo{
+  background:#2e7d32;
+  color:white;
+}
+
+/* PRODUCTOS */
+.productos{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:10px;
+  padding:15px;
+}
+.producto{
+  background:white;
+  border-radius:8px;
+  padding:10px;
+  text-align:center;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+  position:relative;
+}
+.producto img{
+  width:100%;
+  height:120px;
+  object-fit:contain;
+}
+.producto button{
+  margin-top:5px;
+  background:#2e7d32;
+  border:none;
+  color:white;
+  padding:6px 10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+.etiqueta-oferta{
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:#d32f2f;
+  color:white;
+  padding:2px 6px;
+  font-size:12px;
+  border-radius:4px;
+}
+.precio-tachado{text-decoration:line-through;color:#888;}
+.precio-oferta{color:#d32f2f;font-weight:bold;}
+
+/* PANEL ADMIN */
+.admin-panel{
+  background:white;
+  padding:15px;
+  margin:20px;
+  border-radius:8px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+.admin-panel input,
+.admin-panel select{display:block;margin:5px 0;padding:6px;}
+
+/* CARRITO */
+.carrito{
+  position:fixed;
+  right:20px;
+  top:80px;
+  width:320px;
+  background:white;
+  border-radius:8px;
+  padding:15px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.3);
+  max-height:500px;
+  overflow:auto;
+}
+.item-carrito{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+.controles button{
+  padding:2px 6px;
+}
+
+/* BOTÓN WHATSAPP */
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+}
+.whatsapp-float img{width:50px;}
+
+/* MENSAJE FLOTANTE */
+.mensaje-flotante{
+  position:fixed;
+  bottom:80px;
+  right:20px;
+  background:#2e7d32;
+  color:white;
+  padding:8px 12px;
+  border-radius:6px;
+  opacity:0;
+  transition:0.3s;
+}
+.mensaje-flotante.show{opacity:1;}
+
+/* OCULTO */
+.oculto{display:none;}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .productos{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}
+  .carrito{width:90%; right:5%; top:100px;}
+  #buscador{width:80%;}
+}

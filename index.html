@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Thi-Ti Almacén</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span class="llave-admin" onclick="modoAdminPrompt()">🗝️</span>
+  <h1 class="titulo-tienda">Thi-Ti Almacén</h1>
+  <button class="boton-carrito" onclick="mostrarCarrito()">🛒 <span id="contadorCarrito">0</span></button>
+</header>
+
+<!-- CATEGORÍAS -->
+<div class="categorias-container" id="categoriasContainer"></div>
+
+<!-- BUSCADOR -->
+<div class="buscador-container">
+  <input type="text" id="buscador" placeholder="Buscar producto.." onkeyup="filtrarProductos()">
+</div>
+
+<!-- PRODUCTOS -->
+<section class="productos" id="productos"></section>
+
+<!-- PANEL ADMIN -->
+<div id="adminPanel" class="oculto admin-panel">
+  <h3>Agregar Producto</h3>
+  <input type="text" id="nuevoNombre" placeholder="Nombre del producto">
+  <input type="number" id="nuevoPrecio" placeholder="Precio">
+  <select id="nuevoCategoria"><option value="">Seleccionar categoría</option></select>
+  <input type="file" id="nuevoImagen" accept="image/*">
+  <button onclick="agregarProductoAdmin()">Agregar Producto</button>
+
+  <h3>Editar / Oferta / Borrar</h3>
+  <select id="editarProducto"></select>
+  <input type="number" id="editarPrecio" placeholder="Nuevo precio">
+  <label><input type="checkbox" id="activarOferta"> Activar oferta</label>
+  <input type="number" id="precioOferta" placeholder="Precio oferta">
+  <button onclick="guardarEdicion()">Guardar Edición</button>
+  <button onclick="borrarProducto()">Borrar Producto</button>
+  <button onclick="cerrarAdmin()">Cerrar</button>
+</div>
+
+<!-- CARRITO -->
+<section id="carrito" class="carrito oculto">
+  <h2>Tu Carrito</h2>
+  <div id="listaCarrito"></div>
+  <h3 id="total"></h3>
+  <button onclick="vaciarCarrito()">Vaciar Carrito</button>
+  <button onclick="pagar()">Pagar</button>
+  <button onclick="cerrarCarrito()">Cerrar</button>
+</section>
+
+<!-- BOTÓN WHATSAPP -->
+<a href="https://wa.me/59893634751" class="whatsapp-float" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<!-- MENSAJE FLOTANTE -->
+<div id="mensaje-flotante" class="mensaje-flotante"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
